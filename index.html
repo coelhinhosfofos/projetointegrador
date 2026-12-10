@@ -1,52 +1,176 @@
-<!-- EXEMPLO DE MELHORIA NA GALERIA (com lazy loading, alt e data-category para futuros filtros) -->
-<div class="gallery-grid">
-    <figure class="gallery-card tall" data-category="blackwork">
-        <img src="https://omentattoo.de/wp-content/uploads/2025/01/2024-03-28_3333768251215893285.jpg" 
-             alt="Tatuagem estilo blackwork detalhada" 
-             loading="lazy">
-        <figcaption>01 • BLACKWORK</figcaption>
-    </figure>
-    <!-- Repita o padrão para as outras imagens -->
-</div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ink House em Santa Cruz do Sul - RS. Estúdio de tatuagem autoral, piercings e arte personalizada.">
 
-<!-- EXEMPLO DE MELHORIA NO FORMULÁRIO (com atributo 'name' e campo para escolher artista) -->
-<form id="bookingForm">
-    <label for="nome">Nome completo</label>
-    <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+    <title>Ink House | Tattoo & Piercing</title>
 
-    <label for="telefone">Telefone / WhatsApp</label>
-    <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <label for="tipo">Serviço</label>
-    <select id="tipo" name="servico" required>
-        <option value="">Selecione uma opção</option>
-        <option value="tatuagem">Tatuagem</option>
-        <option value="piercing">Piercing</option>
-        <option value="arte">Arte personalizada</option>
-        <option value="outro">Outro / dúvida</option>
-    </select>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Novo campo útil para escalar o agendamento -->
-    <label for="artista">Preferência de artista (opcional)</label>
-    <select id="artista" name="artista">
-        <option value="sem-preferencia">Sem preferência</option>
-        <option value="artista-01">Artista 01 (Blackwork / Fine line)</option>
-        <option value="artista-02">Artista 02 (Floral / Custom)</option>
-        <option value="artista-03">Artista 03 (Piercing)</option>
-    </select>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
 
-    <label for="data">Data de preferência</label>
-    <input type="date" id="data" name="data">
+<body>
 
-    <label for="ideia">Conte um pouco sobre sua ideia</label>
-    <textarea id="ideia" name="ideia" rows="4" placeholder="Descreva sua ideia, tamanho aproximado e local do corpo..."></textarea>
+    <!-- CABEÇALHO -->
+    <header class="header">
 
-    <button class="btn btn-primary form-button" type="submit">
-        Enviar solicitação ↗
-    </button>
+        <a class="logo" href="#inicio">
+            <span>INK</span> HOUSE
+            <small>TATTOO • PIERCING</small>
+        </a>
 
-    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
-</form>
-</body>
-</html>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+            ☰
+        </button>
 
+        <nav id="navMenu" class="nav" aria-label="Navegação principal">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#artistas">Artistas</a>
+            <a href="#agendamento" class="nav-cta">Agendar</a>
+        </nav>
+
+        <!-- BOTÃO DE MODO CLARO E ESCURO -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
+            <span id="themeIcon" aria-hidden="true">☀</span>
+            <span id="themeLabel">Modo claro</span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    SUA PELE • SUA HISTÓRIA • SUA ARTE
+                </p>
+
+                <h1>
+                    ARTE QUE<br>
+                    <span>MARCA.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Mais do que tatuagens e piercings.
+                    Um espaço para transformar ideias em expressão.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#agendamento" class="btn btn-primary">
+                        Faça seu orçamento ↗
+                    </a>
+
+                    <a href="#galeria" class="btn btn-outline">
+                        Explore nosso trabalho
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image" aria-hidden="true"></div>
+
+            <div class="hero-stamp" aria-hidden="true">
+                <span>INK</span>
+                <span>YOUR</span>
+                <span>STORY</span>
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+        <section class="intro section" id="sobre">
+
+            <div class="section-tag">01 / QUEM SOMOS</div>
+
+            <div class="intro-grid">
+
+                <h2>
+                    LIBERDADE<br>
+                    DE <span>EXPRESSÃO.</span>
+                </h2>
+
+                <div>
+
+                    <p class="lead">
+                        Um estúdio feito para quem não tem medo de ser diferente.
+                    </p>
+
+                    <p>
+                        A Ink House nasceu da paixão pela arte,
+                        pela individualidade e por transformar
+                        referências em trabalhos únicos.
+                        Aqui, cada projeto é pensado junto com você,
+                        respeitando sua ideia, seu estilo e sua história.
+                    </p>
+
+                    <a href="#artistas" class="text-link">
+                        Conheça os artistas ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GALERIA -->
+        <section class="gallery section" id="galeria">
+
+            <div class="section-tag">02 / INSPIRAÇÃO</div>
+
+            <div class="section-heading">
+
+                <h2>
+                    NA PELE,<br>
+                    <span>NA ARTE.</span>
+                </h2>
+
+                <p>
+                    Alguns estilos e referências para
+                    inspirar sua próxima ideia.
+                </p>
+
+            </div>
+
+            <div class="gallery-grid">
+
+                <figure class="gallery-card tall" data-category="blackwork">
+                    <img src="https://omentattoo.de/wp-content/uploads/2025/01/2024-03-28_3333768251215893285.jpg"
+                         alt="Referência de tatuagem detalhada estilo blackwork"
+                         loading="lazy">
+                    <figcaption>01</figcaption>
+                </figure>
+
+                <figure class="gallery-card" data-category="fine-line">
+                    <img src="https://i.pinimg.com/236x/aa/d9/6e/aad96e50d30ed3fc034ec4056b7d9df8.jpg"
+                         alt="Referência de tatuagem com traços finos"
+                         loading="lazy">
+                    <figcaption>02</figcaption>
+                </figure>
+
+                <figure class="gallery-card" data-category="custom">
+                    <img src="https://i.redd.it/q2g0olanqg9e1.jpeg"
+                         alt="Referência de arte corporal autoral"
+                         loading="lazy">
+                    <figcaption>03</figcaption>
+                </figure>
+
+                <figure class="gallery-card wide" data-category="floral">
+                    <img src="https://i.pinimg.com/236x/a7/3b/16/a73b1601fa703e32dbc09ccdb5b54377.jpg"
+                         alt="Referência de composição artística em tatuagem"
+                         loading="lazy">
