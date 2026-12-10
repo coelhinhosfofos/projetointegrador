@@ -6,21 +6,20 @@ document.addEventListener("DOMContentLoaded", () => {
     initFooterYear();
 });
 
-// 1. GERENCIAMENTO DE TEMA (Com memória no navegador)
+// 1. GERENCIAMENTO DE TEMA (salva preferência no navegador)
 function initTheme() {
     const themeToggle = document.querySelector("#themeToggle");
     const themeIcon = document.querySelector("#themeIcon");
     const themeLabel = document.querySelector("#themeLabel");
 
-    if (!themeToggle) return;
+    if (!themeToggle || !themeIcon || !themeLabel) return;
 
-    // Verifica se o usuário já salvou uma preferência anteriormente
     const savedTheme = localStorage.getItem("inkhouse-theme");
     if (savedTheme === "light") {
         document.body.classList.add("light");
     }
 
-    function updateButtonUI() {
+    function updateThemeButton() {
         const isLight = document.body.classList.contains("light");
         themeIcon.textContent = isLight ? "☾" : "☀";
         themeLabel.textContent = isLight ? "Modo escuro" : "Modo claro";
@@ -30,10 +29,10 @@ function initTheme() {
         document.body.classList.toggle("light");
         const currentTheme = document.body.classList.contains("light") ? "light" : "dark";
         localStorage.setItem("inkhouse-theme", currentTheme);
-        updateButtonUI();
+        updateThemeButton();
     });
 
-    updateButtonUI();
+    updateThemeButton();
 }
 
 // 2. MENU MOBILE
@@ -43,36 +42,38 @@ function initMobileMenu() {
 
     if (!menuToggle || !navMenu) return;
 
-    const toggleMenu = (forceClose = false) => {
-        const isOpen = forceClose ? false : navMenu.classList.toggle("open");
-        if (forceClose) navMenu.classList.remove("open");
-        
-        menuToggle.setAttribute("aria-expanded", isOpen);
+    function setMenuState(isOpen) {
+        navMenu.classList.toggle("open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.textContent = isOpen ? "×" : "☰";
-    };
+    }
 
-    menuToggle.addEventListener("click", () => toggleMenu());
+    menuToggle.addEventListener("click", () => {
+        const isOpen = !navMenu.classList.contains("open");
+        setMenuState(isOpen);
+    });
 
-    navMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => toggleMenu(true));
+    navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            setMenuState(false);
+        });
     });
 }
 
-// 3. FORMULÁRIO DE AGENDAMENTO (Pronto para escalar para Backend ou API WhatsApp)
+// 3. FORMULÁRIO DE AGENDAMENTO (pronto para evoluir para API ou WhatsApp)
 function initBookingForm() {
     const bookingForm = document.querySelector("#bookingForm");
     const formMessage = document.querySelector("#formMessage");
     const dateInput = document.querySelector("#data");
 
-    if (!bookingForm) return;
+    if (!bookingForm || !formMessage) return;
 
-    // Impede seleção de datas anteriores a hoje
     if (dateInput) {
         const today = new Date().toISOString().split("T")[0];
         dateInput.setAttribute("min", today);
     }
 
-    bookingForm.addEventListener("submit", async (event) => {
+    bookingForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
         if (!bookingForm.checkValidity()) {
@@ -80,17 +81,18 @@ function initBookingForm() {
             return;
         }
 
-        // Captura todos os campos automaticamente usando FormData (ótimo para escalar)
         const formData = new FormData(bookingForm);
-        const dadosAgendamento = Object.fromEntries(formData.entries());
+        const dados = Object.fromEntries(formData.entries());
 
-        // Exemplo de como você poderá enviar para um servidor no futuro:
-        // await fetch('/api/agendamentos', { method: 'POST', body: JSON.stringify(dadosAgendamento) });
+        const nomeLimpo = (dados.nome || "").trim();
+        const servico = dados.servico || "serviço";
+        const artistaTexto = dados.artista && dados.artista !== "Sem preferência"
+            ? ` com ${dados.artista}`
+            : "";
 
-        console.log("Dados prontos para envio:", dadosAgendamento);
+        formMessage.textContent =
+            `Obrigado, ${nomeLimpo}! Sua solicitação de ${servico}${artistaTexto} foi preenchida. Este protótipo não envia os dados; entre em contato com o estúdio para confirmar.`;
 
-        formMessage.textContent = `Obrigado, ${dadosAgendamento.nome.trim()}! Sua solicitação para ${dadosAgendamento.servico} foi registrada. Entraremos em contato pelo número ${dadosAgendamento.telefone}.`;
-        
         bookingForm.reset();
     });
 }
@@ -102,10 +104,13 @@ function initScrollFeatures() {
 
     window.addEventListener("scroll", () => {
         backTop.classList.toggle("show", window.scrollY > 450);
-    }, { passive: true }); // 'passive: true' melhora a performance da rolagem
+    }, { passive: true });
 
     backTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 }
 
@@ -113,6 +118,6 @@ function initScrollFeatures() {
 function initFooterYear() {
     const yearEl = document.querySelector("#year");
     if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+        yearEl.textContent = String(new Date().getFullYear());
     }
 }
